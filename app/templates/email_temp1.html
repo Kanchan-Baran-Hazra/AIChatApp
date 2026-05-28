@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Notification</title>
+</head>
+
+<body
+    style="margin: 0; padding: 0; background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-font-smoothing: antialiased;">
+
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f4f6f9; padding: 20px 0;">
+        <tr>
+            <td align="center">
+                <!-- Main Email Card -->
+                <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                    style="max-width: 600px; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
+
+                    <!-- Header Banner -->
+                    <tr>
+                        <td align="center"
+                            style="background: linear-gradient(135deg, #4f46e5, #06b6d4); padding: 40px 20px;">
+                            <h1
+                                style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;">
+                                System Notification
+                            </h1>
+                        </td>
+                    </tr>
+
+                    <!-- Body Content -->
+                    <tr>
+                        <td style="padding: 40px 30px; color: #334155;">
+                            <h2
+                                style="margin-top: 0; margin-bottom: 16px; color: #1e293b; font-size: 20px; font-weight: 600;">
+                                Hello User,
+                            </h2>
+
+                            <!-- Dynamically replaced payload message goes here -->
+                            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569;">
+                                {payload_message}
+                            </p>
+
+                            <!-- Call to Action Button (Optional) -->
+                            <table border="0" cellpadding="0" cellspacing="0"
+                                style="margin-top: 30px; margin-bottom: 10px;">
+                                <tr>
+                                    <td align="center" style="border-radius: 6px; background-color: #4f46e5;">
+                                        <a href="https://your-app-url.com/dashboard" target="_blank"
+                                            style="display: inline-block; padding: 12px 24px; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none;">
+                                            Go to Dashboard
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td
+                            style="padding: 20px 30px; background-color: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center;">
+                            <p style="margin: 0 0 8px 0; font-size: 13px; color: #94a3b8;">
+                                This is an automated email from your system. Please do not reply directly to this
+                                message.
+                            </p>
+                            <p style="margin: 0; font-size: 12px; color: #cbd5e1;">
+                                &copy; 2026 Your Company Name. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>
