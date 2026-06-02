@@ -9,6 +9,8 @@ from .core.config import Config
 import redis.asyncio as aioredis
 from .core.middleware import RegisterMiddleware
 from .api.trial_email import email_route
+from .api.user.oauth import oauth_router
+from .api.chats.routes import chat_route
 
 version='v1'
 
@@ -43,4 +45,6 @@ RegisterMiddleware(app)
 
 app.include_router(router=api_test,prefix=f'/api/{version}/test',tags=['API_Test'])
 app.include_router(router=user_route,prefix=f'/api/{version}/users',tags=['Users'])
+app.include_router(router=oauth_router,prefix=f'/api/{version}/oauth',tags=['Oauth'])
 app.include_router(router=email_route,prefix=f'/api/{version}/email',tags=['Email'])
+app.include_router(router=chat_route,prefix=f'/api/{version}/chat',tags=['Chat'])

@@ -1,0 +1,38 @@
+{
+  "iss": "https://accounts.google.com",
+  "azp": "273784120686-no8icg98mfr2pcfoq1d4h01dc962iedv.apps.googleusercontent.com",
+  "aud": "273784120686-no8icg98mfr2pcfoq1d4h01dc962iedv.apps.googleusercontent.com",
+  "sub": "112259165874211957623",
+  "email": "khazra800@gmail.com",
+  "email_verified": true,
+  "at_hash": "DNHXvjylfChiK41D05Gd-Q",
+  "nonce": "ba5EuVzqPWsDh3ZPbww9",
+  "name": "Kanchan Baran Hazra",
+  "picture": "https://lh3.googleusercontent.com/a/ACg8ocKyYqpb2yseFN3deGgLDeAUWZ6KFiVJW0LdK1esMzDX9L_TeEJA=s96-c",
+  "given_name": "Kanchan Baran",
+  "family_name": "Hazra",
+  "iat": 1780000981,
+  "exp": 1780004581
+}
+
+//tools list:-
+✓ Web Search tavily/duckduckgo      //done
+✓ Calculator                        //done
+✓ Python Executor
+✓ File Reader
+✓ RAG
+✓ Memory
+✓ Email                                                  //done
+✓ Weather      /https://www.weatherapi.com/my/           //done
+✓ GitHub
+✓ SQL Tool                                               //done
+✓ OCR
+✓ Whisper
+✓ Document Generator
+✓ URL Scraper
+✓ Human Approval
+✓ Background Workers
+✓ aviationstack  floghtbookingapi     //done
+✓ indianRailway  rapidapi/apisetu
+✓ time                                //done
+✓ stock price

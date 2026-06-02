@@ -13,7 +13,7 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(50), unique=False, nullable=False)
     email: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    role:Mapped[str] = mapped_column(String(50), server_default="user")
+    role:Mapped[str] = mapped_column(String(50),default="user")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now, onupdate=datetime.now)
     profile_url: Mapped[Optional[str]] = mapped_column(String(512),default=None,nullable=True)

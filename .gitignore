@@ -219,3 +219,5 @@ __marimo__/
 
 # db
 *.pem
+
+app/core/certs/*.json

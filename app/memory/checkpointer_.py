@@ -1,6 +1,6 @@
 from langgraph.checkpoint.memory import MemorySaver
-from langgraph.checkpoint.postgres import PostgresSaver
-from psycopg_pool import ConnectionPool
+from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+from psycopg_pool import ConnectionPool,AsyncConnectionPool
 from dotenv import load_dotenv
 import os
 
@@ -21,18 +21,18 @@ class getCheckpointer:
         return checkpointer
     
     @staticmethod
-    def get_postgress_memory(db_url:str=db_url) -> PostgresSaver:
+    async def get_postgress_memory(db_url:str=db_url) -> AsyncPostgresSaver:
         """
         Connects to Docker Postgres and returns the LangGraph checkpointer.
         Also ensures the required history tables exist.
         """
         # 1. Open a dedicated connection pool that stays alive
-        pool = ConnectionPool(conninfo=db_url, max_size=5, open=False)
-        pool.open()  # Manually open the pool connection
+        pool = AsyncConnectionPool(conninfo=db_url, max_size=5, open=False)
+        await pool.open()  # Manually open the pool connection
         
-        checkpointer=PostgresSaver(pool)
+        checkpointer=AsyncPostgresSaver(pool)
         # 2. Ensure tables are created (safe to call multiple times)
-        checkpointer.setup()
+        await checkpointer.setup()
         
         return checkpointer
     

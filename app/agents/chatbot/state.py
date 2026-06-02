@@ -7,3 +7,15 @@ class ChatState(TypedDict):
     user_name:str
     current_topic:str
 
+    route: str | None
+
+    retrieved_docs: list
+    tool_results: list
+
+    context: str
+
+    user_id: str
+    thread_id: str
+
+    final_answer: str | None
+

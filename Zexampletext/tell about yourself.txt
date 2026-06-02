@@ -1,0 +1,24 @@
+tell about yourself
+tell about your family
+my name is kanchan
+describe your job
+what is your aim in life
+what is the most memorable moment in your life
+if you are to start a business what would that be
+are reality shows on tv, real or fake
+what kind of person you were during childhood
+what would you show a guest in your  home town
+what is your dream job
+what do you do for stay fit
+are machine make us lazy
+if we are invisible for a day what would i do
+if you become the precedent of your country ,what would you change
+
+
+Daly ruttin
+
+
+Qdrant is a vector similarity search engine. It provides a production-ready service with a convenient API.
+FastEmbed is a lightweight Python library built by Qdrant for fast embedding generation on CPU.
+Artificial intelligence applications use vector databases to manage long-term memory and context.
+The weather in San Francisco is notoriously foggy during summer due to the marine layer effect.

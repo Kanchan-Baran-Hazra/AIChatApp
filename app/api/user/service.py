@@ -4,8 +4,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Optional
 from app.api.user.models import User
 from .schemas import UserRegister
-from fastapi import HTTPException, status
+from fastapi import HTTPException, status,Request
 from .utils import hash_password,verify_password
+from fastapi.responses import RedirectResponse
+from ...core.config import Config
+from .utils import create_access_token
+from datetime import timedelta
 
 
 class UserService:
@@ -102,3 +106,90 @@ class UserService:
             )
             
         return user
+    
+
+
+    async def oauth_register_or_login(self,request: Request, session: AsyncSession, user_info: dict) -> User:
+        """
+        Business logic to handle both registration and login for OAuth users.
+        If the user already exists, it returns the existing user.
+        If not, it creates a new user with a random password (since they won't use it).
+        """
+        email = user_info.get("email")
+        username = user_info.get("name")
+        picture = user_info.get("picture") # Maps to profile_url
+        
+        # 3. Check if user already exists in your database
+        existing_user = await self.get_user_by_email(session, email)
+        
+        if not existing_user:
+            # 4. If user doesn't exist, create a new record
+            new_user = User(
+                username=username,
+                email=email,
+                profile_url=picture,
+                # Because it's an OAuth login, they don't have a password. 
+                # Storing an unmatchable string ensures security.
+                password_hash="oauth_authenticated_via_google" 
+            )
+            session.add(new_user)
+            await session.commit()
+            await session.refresh(new_user)
+            user_record = new_user
+        else:
+            # Optional: Update their profile picture if it changed on Google
+            if existing_user.profile_url != picture:
+                existing_user.profile_url = picture
+                await session.commit()
+                await session.refresh(existing_user)
+            user_record = existing_user
+    
+        # 5. Save the local DB user data to the session cookie
+        request.session['user'] = {
+            "uid": str(user_record.uid),
+            "username": user_record.username,
+            "email": user_record.email,
+            "role": user_record.role,
+            "profile_url": user_record.profile_url
+        }
+
+         # 4. Generate the JWT token payload map
+        access_token = create_access_token(
+            data={"sub": user_record.email, "user_uid": str(user_record.uid), "role": user_record.role}
+        )
+    
+        refresh_token = create_access_token(
+            data={"sub": user_record.email, "user_uid": str(user_record.uid), "role": user_record.role},
+            expires_delta=timedelta(
+                minutes=Config.REFRESH_TOKEN_EXPIRE_MINUTES
+            ),  # Longer expiration for refresh token
+            refresh_token=True,
+        )
+        
+        # 3. HOW TO SEND THE JWT TO THE FRONTEND
+        # Option A: If you are using HttpOnly Cookies for your general login:
+        # 6. Redirect to home page or dashboard
+        response= RedirectResponse(url=Config.OAUTH2_REDIRECT_URI_FRONTEND, status_code=status.HTTP_303_SEE_OTHER)
+        response.set_cookie(
+            key="access_token", 
+            value=f"Bearer {access_token}", 
+            httponly=True
+        )
+
+        response.set_cookie(
+            key="refresh_token", 
+            value=f"Bearer {refresh_token}", 
+            httponly=True
+        )
+        return response
+        # Option B: If your frontend expects the token in JSON (for local storage):
+        # response = RedirectResponse(url=f"/dashboard?token={your_system_jwt}")
+        # return response
+    
+    
+    
+    
+    
+
+
+
